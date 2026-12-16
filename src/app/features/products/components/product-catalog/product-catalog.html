@@ -1,0 +1,149 @@
+@let products = products$ | async;
+@let loading = loading$ | async;
+@let error = error$ | async;
+@let categories = categories$ | async;
+@let categoriesError = categoriesError$ | async;
+
+<main class="catalog-page">
+  <div class="catalog-shell">
+    <app-hero-section
+      eyebrow="Thoughtfully picked for you"
+      title="Good finds."
+      highlight="Great everyday."
+      description="Explore quality essentials and discover something you'll love."
+      actionLabel="Explore collection"
+      actionHref="#collection"
+      actionIcon="arrow_downward"
+      artIcon="shopping_bag"
+      (actionClick)="scrollToCollection($event)"
+    />
+
+    <section
+      #collectionSection
+      id="collection"
+      class="collection"
+      aria-labelledby="collection-title"
+    >
+      <header class="collection-heading">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2>Browse products</h2>
+        </div>
+        <div class="collection-tools">
+          <label class="catalog-filter">
+            <span>Category</span>
+            <select
+              #categorySelect
+              [value]="category() ?? ''"
+              (change)="changeCategory(categorySelect.value)"
+            >
+              <option value="">All categories</option>
+              @for (item of categories; track item.slug) {
+                <option [value]="item.slug">{{ item.name }}</option>
+              }
+            </select>
+          </label>
+          <label class="catalog-filter">
+            <span>Sort by</span>
+            <select
+              #sortSelect
+              [value]="selectedSort()"
+              (change)="changeSort(sortSelect.value)"
+            >
+              <option value="default">Default</option>
+              <option value="title-asc">Name: A to Z</option>
+              <option value="price-asc">Price: Low to high</option>
+              <option value="price-desc">Price: High to low</option>
+              <option value="rating-desc">Rating: High to low</option>
+            </select>
+          </label>
+          @if (total() > 0) {
+            <span class="product-count">{{ total() }} items</span>
+          }
+        </div>
+      </header>
+
+      @if (categoriesError) {
+        <div class="catalog-state error-state categories-error" role="alert">
+          <mat-icon aria-hidden="true">error_outline</mat-icon>
+          <span>{{ categoriesError }}</span>
+        </div>
+      }
+
+      @if (products; as productList) {
+        @if (productList.length > 0) {
+          @defer (on viewport; prefetch on idle) {
+            <div class="product-catalog-list">
+              @for (product of productList; track product.id) {
+                <app-product-card [product]="product" />
+              }
+            </div>
+          } @placeholder {
+            <div class="product-catalog-list catalog-skeleton" aria-hidden="true">
+              @for (item of [1, 2, 3, 4]; track item) {
+                <div class="product-card-skeleton">
+                  <span class="skeleton-image"></span>
+                  <span class="skeleton-line line-wide"></span>
+                  <span class="skeleton-line line-medium"></span>
+                  <span class="skeleton-line line-short"></span>
+                  <span class="skeleton-footer"></span>
+                </div>
+              }
+            </div>
+          }
+          @if (error) {
+            <div class="catalog-state error-state page-error" role="alert">
+              <mat-icon aria-hidden="true">error_outline</mat-icon>
+              <span>{{ error }}</span>
+            </div>
+          }
+          @if (pageCount() > 1) {
+            <nav class="pagination" aria-label="Product pages">
+              <button
+                mat-stroked-button
+                type="button"
+                (click)="previousPage()"
+                [disabled]="loading === true || currentPage() === 1"
+              >
+                <mat-icon aria-hidden="true">chevron_left</mat-icon>
+                Previous
+              </button>
+              <span class="page-indicator">
+                Page <strong>{{ currentPage() }}</strong> of {{ pageCount() }}
+              </span>
+              <button
+                mat-stroked-button
+                type="button"
+                (click)="nextPage()"
+                [disabled]="loading === true || currentPage() >= pageCount()"
+              >
+                Next
+                <mat-icon aria-hidden="true">chevron_right</mat-icon>
+              </button>
+            </nav>
+          }
+        } @else if (loading) {
+          <div class="catalog-state" role="status">
+            <span class="loading-indicator" aria-hidden="true"></span>
+            <span>Finding products for you...</span>
+          </div>
+        } @else if (error) {
+          <div class="catalog-state error-state" role="alert">
+            <mat-icon aria-hidden="true">error_outline</mat-icon>
+            <span>{{ error }}</span>
+          </div>
+        } @else {
+          <div class="catalog-state">
+            <mat-icon aria-hidden="true">inventory_2</mat-icon>
+            <span>No products to show yet.</span>
+          </div>
+        }
+      } @else if (loading) {
+        <div class="catalog-state" role="status">
+          <span class="loading-indicator" aria-hidden="true"></span>
+          <span>Finding products for you...</span>
+        </div>
+      }
+    </section>
+  </div>
+</main>

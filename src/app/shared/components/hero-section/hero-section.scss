@@ -1,0 +1,225 @@
+.hero-section {
+  position: relative;
+  display: flex;
+  min-height: 340px;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(30px, 6vw, 64px);
+  border: 1px solid #dce9f8;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 83% 32%, rgb(191 219 254 / 58%), transparent 34%),
+    linear-gradient(118deg, #fff 5%, #f2f7ff 100%);
+  box-shadow: 0 18px 48px rgb(30 64 115 / 7%);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 570px;
+
+  h1 {
+    margin: 16px 0 14px;
+    color: #17212b;
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    line-height: 1.02;
+
+    span {
+      color: #1976d2;
+    }
+  }
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #2563a6;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38a169;
+  box-shadow: 0 0 0 4px #dcfce7;
+}
+
+.hero-description {
+  max-width: 410px;
+  margin: 0 0 24px;
+  color: #64748b;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.hero-action {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: #1976d2;
+  font-weight: 650;
+
+  mat-icon {
+    margin-left: 8px;
+  }
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 43%;
+  min-width: 300px;
+  pointer-events: none;
+}
+
+.hero-orbit {
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  border: 1px solid rgb(37 99 235 / 13%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbit-one {
+  width: 280px;
+  height: 280px;
+}
+
+.orbit-two {
+  width: 390px;
+  height: 390px;
+}
+
+.hero-product-card {
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  display: flex;
+  width: 176px;
+  height: 210px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 0 24px 54px rgb(30 64 115 / 17%);
+  transform: translate(-50%, -50%) rotate(5deg);
+}
+
+.hero-card-icon {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  align-self: center;
+  place-items: center;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #dbeafe, #eff6ff);
+  color: #3881c7;
+
+  mat-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 42px;
+  }
+}
+
+.hero-card-line,
+.hero-card-price {
+  display: block;
+  height: 8px;
+  margin-top: 15px;
+  border-radius: 99px;
+  background: #dce6f1;
+}
+
+.line-long {
+  width: 100%;
+}
+
+.line-short {
+  width: 58%;
+  margin-top: 8px;
+}
+
+.hero-card-price {
+  width: 37%;
+  height: 11px;
+  margin-top: 17px;
+  background: #72a8e0;
+}
+
+.hero-sparkle {
+  position: absolute;
+  color: #f2b84b;
+
+  mat-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 28px;
+  }
+}
+
+.sparkle-one {
+  top: 23%;
+  right: 24%;
+}
+
+.sparkle-two {
+  right: 12%;
+  bottom: 23%;
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-section {
+    min-height: 310px;
+    padding: 38px;
+  }
+
+  .hero-art {
+    right: -110px;
+    opacity: 0.58;
+  }
+
+  .hero-copy {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-section {
+    min-height: 330px;
+    padding: 30px 24px;
+    border-radius: 21px;
+  }
+
+  .hero-art {
+    right: -175px;
+    opacity: 0.32;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.4rem, 12vw, 3.2rem);
+  }
+
+  .hero-description {
+    max-width: 300px;
+    font-size: 0.98rem;
+  }
+}

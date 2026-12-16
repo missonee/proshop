@@ -1,0 +1,43 @@
+<header class="site-header">
+  <mat-toolbar class="toolbar">
+    <a
+      class="brand"
+      routerLink="/product-catalog"
+      aria-label="Pro Shop home"
+      (click)="goToCatalog()"
+    >
+      <span class="brand-icon" aria-hidden="true">
+        <mat-icon>storefront</mat-icon>
+      </span>
+      <span class="brand-name">Pro<span>Shop</span></span>
+    </a>
+
+    <span class="spacer"></span>
+
+    <nav class="menu" aria-label="Main navigation">
+      <a
+        mat-button
+        routerLink="/product-catalog"
+        fragment="collection"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+      >
+        Products
+      </a>
+
+      @if (isAuthenticated$ | async) {
+        @if (authUser$ | async; as user) {
+          <div class="user-chip">
+            <mat-icon aria-hidden="true">account_circle</mat-icon>
+            <span>{{ user.firstName || user.username }}</span>
+          </div>
+        }
+      } @else {
+        <a class="sign-in-link" mat-flat-button routerLink="/auth/sign-in">
+          <mat-icon aria-hidden="true">login</mat-icon>
+          Sign in
+        </a>
+      }
+    </nav>
+  </mat-toolbar>
+</header>

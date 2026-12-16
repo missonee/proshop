@@ -1,0 +1,44 @@
+.not-found-page {
+  min-height: 65vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.not-found-card {
+  max-width: 440px;
+
+  h1 {
+    margin: 0;
+    color: #17212b;
+    font-size: 2rem;
+  }
+
+  p:not(.status-code) {
+    margin: 12px 0 24px;
+    color: #64748b;
+  }
+
+  a {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 8px;
+    background: #1976d2;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      background: #1565c0;
+    }
+  }
+}
+
+.status-code {
+  margin: 0 0 8px;
+  color: #1976d2;
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}

@@ -1,0 +1,106 @@
+.product-edit-form {
+  display: grid;
+  gap: 10px;
+  padding: clamp(22px, 5vw, 36px);
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 7%);
+}
+
+.form-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eef2f7;
+
+  h2 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+}
+
+.form-heading-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.price-field {
+  width: min(100%, 240px);
+}
+
+.save-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.9rem;
+  line-height: 1.45;
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    font-size: 20px;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid #eef2f7;
+
+  button,
+  a {
+    min-height: 44px;
+    border-radius: 9px;
+    font-weight: 600;
+  }
+
+  button mat-icon {
+    margin-right: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .price-field {
+    width: 100%;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+
+    button,
+    a {
+      width: 100%;
+    }
+  }
+}

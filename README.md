@@ -1,59 +1,100 @@
-# ShopPro
+# ProShop
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.0.
+ProShop is a responsive storefront built with Angular. It demonstrates a product catalog with pagination, category filtering and sorting, product details, authentication flows, and installable PWA support.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Product catalog**
+  - Server-side pagination using `limit` and `skip`
+  - Category filtering and sorting by name, price, or rating
+  - Product cards with ratings, availability, discounts, and prices
+- **Product details and editing**
+  - Dedicated product detail and edit routes
+  - Product editing and deletion are available to authenticated users
+- **Authentication**
+  - Separate sign-in and sign-up pages
+  - Authenticated routes and user information in the header
+- **State management**
+  - NgRx Store for product and authentication state
+  - NgRx Effects for API requests and navigation side effects
+- **Progressive Web App**
+  - Angular Service Worker caches the application shell and static assets
+  - Product/category GET requests use a network-first cache with offline fallback
+  - Product images are cached for repeat and offline visits
+  - Installable manifest and app icons
+- Responsive layout, loading/error states, and accessible navigation
 
-```bash
-ng serve
-```
+## Tech stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 22 and TypeScript
+- Angular Material
+- NgRx Store and Effects
+- RxJS
+- DummyJSON API
+- Angular Service Worker
 
-## Code scaffolding
+## Getting started
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Use a Node.js and npm version compatible with Angular 22.
 
 ```bash
-ng test
+npm ci
+npm start
 ```
 
-## Running end-to-end tests
+Open [http://localhost:4200](http://localhost:4200). The development server supports live reload. The Service Worker is intentionally disabled in development.
 
-For end-to-end (e2e) testing, run:
+## Production build
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The production build is written to `dist/shop-pro/browser` and includes the generated Service Worker files.
 
-## Additional Resources
+## Testing
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm test
+```
+
+The project uses Angular's unit-test builder with Vitest.
+
+## Testing the PWA offline
+
+The Service Worker is enabled in production builds only. To test it locally:
+
+1. Start the production configuration:
+
+   ```bash
+   npx ng serve --configuration production
+   ```
+
+2. Open the app while online and wait for the Service Worker to register and the catalog requests to complete.
+3. In browser DevTools, open **Application → Service Workers** or **Network**, then enable offline mode and reload.
+
+The app shell is cached for navigation while offline. API data is available only if that specific request was previously cached during an online visit. Authentication and write operations such as edits and deletions still require a network connection.
+
+## Demo routes
+
+| Route | Description |
+| --- | --- |
+| `/product-catalog` | Product catalog |
+| `/product/:id` | Product details |
+| `/product/:id/edit` | Edit a product (authentication required) |
+| `/auth/sign-in` | Sign in |
+| `/auth/sign-up` | Create an account |
+
+## Project structure
+
+```text
+src/app/
+├── core/       # API services, guards, interceptors, and app-level components
+├── features/   # Authentication, products, and not-found pages
+├── shared/     # Reusable UI components
+└── store/      # NgRx actions, reducers, selectors, and effects
+```
+
+## API and demo limitations
+
+Product data and authentication are provided by [DummyJSON](https://dummyjson.com/). Its write endpoints simulate changes rather than permanently updating the remote dataset. Locally hidden deleted products are tracked in the current app session and may reappear after a full reload.

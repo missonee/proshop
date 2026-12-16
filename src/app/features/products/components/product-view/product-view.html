@@ -1,0 +1,147 @@
+<main class="product-view-page">
+  <div class="product-view-shell">
+    <a class="back-link" mat-button routerLink="/product-catalog">
+      <mat-icon aria-hidden="true">arrow_back</mat-icon>
+      Back to products
+    </a>
+
+    @if (product$ | async; as product) {
+      <p class="breadcrumb">
+        <a routerLink="/product-catalog">Products</a>
+        <mat-icon aria-hidden="true">chevron_right</mat-icon>
+        <span>{{ product.category }}</span>
+      </p>
+
+      <section class="product-detail">
+        <div class="product-gallery">
+          <div class="product-image-stage">
+            @if (product.discountPercentage > 0) {
+              <span class="detail-discount">Save {{ product.discountPercentage }}%</span>
+            }
+            <img [src]="product.thumbnail" [alt]="product.title" />
+          </div>
+          <div class="image-caption">
+            <mat-icon aria-hidden="true">verified</mat-icon>
+            <span>Carefully selected for quality</span>
+          </div>
+        </div>
+
+        <div class="product-information">
+          <div class="product-tags">
+            <span class="category-tag">{{ product.category }}</span>
+            @if (product.brand) {
+              <span class="brand-tag">{{ product.brand }}</span>
+            }
+          </div>
+
+          <h1>{{ product.title }}</h1>
+
+          <div class="rating-row">
+            <mat-icon aria-hidden="true">star</mat-icon>
+            <strong>{{ product.rating }}</strong>
+            <span>Customer rating</span>
+            @if (product.reviews?.length) {
+              <span class="review-count">({{ product.reviews.length }} reviews)</span>
+            }
+          </div>
+
+          <p class="description">{{ product.description }}</p>
+
+          <div class="price-panel">
+            <div>
+              <span class="price-label">Price</span>
+              <p class="price">${{ product.price }}</p>
+            </div>
+            @if (product.discountPercentage > 0) {
+              <span class="discount-note">{{ product.discountPercentage }}% off</span>
+            }
+          </div>
+
+          <div class="stock-status" [class.out-of-stock]="product.stock < 1">
+            <span class="stock-dot"></span>
+            <span>
+              {{ product.stock > 0 ? product.stock + ' available in stock' : 'Currently out of stock' }}
+            </span>
+          </div>
+
+          @if (isAuthenticated()) {
+            <div class="product-actions">
+              <a mat-flat-button [routerLink]="['/product', product.id, 'edit']" class="edit-link">
+                <mat-icon aria-hidden="true">edit</mat-icon>
+                Edit product
+              </a>
+              <button
+                mat-stroked-button
+                type="button"
+                class="delete-link"
+                (click)="requestDelete()"
+                [disabled]="loading$ | async"
+              >
+                <mat-icon aria-hidden="true">delete_outline</mat-icon>
+                Delete
+              </button>
+            </div>
+
+            @if (confirmingDelete()) {
+              <section class="delete-confirmation" aria-labelledby="delete-title">
+                <div>
+                  <h2 id="delete-title">Delete this product?</h2>
+                  <p>This action removes the product from the current catalog view.</p>
+                </div>
+                @if (error$ | async; as deleteError) {
+                  <p class="delete-error" role="alert">{{ deleteError }}</p>
+                }
+                @let deleting = loading$ | async;
+                <div class="confirmation-actions">
+                  <button
+                    mat-button
+                    type="button"
+                    [disabled]="deleting === true"
+                    (click)="cancelDelete()"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    mat-flat-button
+                    type="button"
+                    class="confirm-delete-button"
+                    [disabled]="deleting === true"
+                    (click)="confirmDelete(product.id)"
+                  >
+                    <mat-icon aria-hidden="true">delete</mat-icon>
+                    {{ deleting ? 'Deleting...' : 'Yes, delete product' }}
+                  </button>
+                </div>
+              </section>
+            }
+          }
+
+          <div class="product-meta">
+            <div>
+              <mat-icon aria-hidden="true">local_shipping</mat-icon>
+              <span>Shipping information available at checkout</span>
+            </div>
+            <div>
+              <mat-icon aria-hidden="true">inventory_2</mat-icon>
+              <span>Product ID <strong>#{{ product.id }}</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    } @else if (loading$ | async) {
+      <div class="product-state" role="status">
+        <span class="loading-indicator" aria-hidden="true"></span>
+        <span>Loading product details...</span>
+      </div>
+    } @else if (error$ | async; as error) {
+      <div class="product-state error-state" role="alert">
+        <mat-icon aria-hidden="true">error_outline</mat-icon>
+        <div>
+          <h1>Unable to load product</h1>
+          <p>{{ error }}</p>
+          <a mat-button routerLink="/product-catalog">Return to products</a>
+        </div>
+      </div>
+    }
+  </div>
+</main>

@@ -1,0 +1,87 @@
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="auth-title">
+    <p class="eyebrow">Pro Shop account</p>
+    <h1 id="auth-title">{{ mode() === 'sign-in' ? 'Welcome back' : 'Create your account' }}</h1>
+    <p class="intro">
+      {{
+        mode() === 'sign-in'
+          ? 'Sign in to continue to your account.'
+          : 'Create an account to get started with Pro Shop.'
+      }}
+    </p>
+
+    <form (ngSubmit)="submit()">
+      @if (mode() === 'sign-up') {
+        <label for="firstName">First name</label>
+        <input
+          id="firstName"
+          name="firstName"
+          type="text"
+          autocomplete="given-name"
+          [(ngModel)]="profile.firstName"
+          required
+        />
+
+        <label for="lastName">Last name</label>
+        <input
+          id="lastName"
+          name="lastName"
+          type="text"
+          autocomplete="family-name"
+          [(ngModel)]="profile.lastName"
+          required
+        />
+      }
+
+      <label for="username">Username</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        autocomplete="username"
+        [(ngModel)]="credentials.username"
+        required
+      />
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        [attr.autocomplete]="mode() === 'sign-in' ? 'current-password' : 'new-password'"
+        [(ngModel)]="credentials.password"
+        required
+      />
+
+      <button class="submit-button" type="submit" [disabled]="loading$ | async">
+        {{ mode() === 'sign-in' ? 'Sign in' : 'Sign up' }}
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      @if (mode() === 'sign-in') {
+        New to Pro Shop? <a routerLink="/auth/sign-up">Create an account</a>
+      } @else {
+        Already have an account? <a routerLink="/auth/sign-in">Sign in</a>
+      }
+    </p>
+
+    @if (loading$ | async) {
+      <p class="form-message" role="status">Please wait...</p>
+    }
+    @if (success$ | async; as success) {
+      @if (success === 'sign-in') {
+        @if (authUser$ | async; as user) {
+          <p class="form-message" role="status">Signed in as {{ user.username }}.</p>
+        }
+      } @else {
+        <p class="form-message" role="status">
+          DummyJSON accepted the sign-up request. Its mock API does not persist new users.
+        </p>
+      }
+    }
+    @if (error$ | async; as error) {
+      <p class="form-error" role="alert">{{ error }}</p>
+    }
+  </section>
+</main>

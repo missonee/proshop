@@ -1,0 +1,47 @@
+<article class="product-card">
+  <a
+    class="product-image-link"
+    [routerLink]="['/product', product().id]"
+    [attr.aria-label]="'View ' + product().title"
+  >
+    <div class="product-image">
+      @if (product().discountPercentage > 0) {
+        <span class="discount-badge">-{{ product().discountPercentage }}%</span>
+      }
+      <img [src]="product().thumbnail" [alt]="product().title" loading="lazy" />
+    </div>
+  </a>
+
+  <div class="product-info">
+    <p class="product-category">{{ product().category }}</p>
+    <h2>
+      <a [routerLink]="['/product', product().id]">{{ product().title }}</a>
+    </h2>
+    <p class="product-description">{{ product().description }}</p>
+
+    <div class="product-rating">
+      <mat-icon aria-hidden="true">star</mat-icon>
+      <span>{{ product().rating }}</span>
+      @if (product().stock > 0) {
+        <span class="availability"><span></span> In stock</span>
+      } @else {
+        <span class="availability unavailable"><span></span> Out of stock</span>
+      }
+    </div>
+
+    <div class="product-card-footer">
+      <span class="product-price">${{ product().price }}</span>
+      @if (isAuthenticated()) {
+        <button
+          mat-flat-button
+          class="add-to-cart-button"
+          [attr.aria-label]="'Add ' + product().title + ' to cart'"
+          [disabled]="product().stock < 1"
+        >
+          <mat-icon aria-hidden="true">shopping_bag</mat-icon>
+          Add to cart
+        </button>
+      }
+    </div>
+  </div>
+</article>

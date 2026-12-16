@@ -1,0 +1,40 @@
+<main class="edit-page">
+  <div class="edit-shell">
+    <a class="back-link" mat-button routerLink="/product-catalog">
+      <mat-icon>arrow_back</mat-icon>
+      Back to products
+    </a>
+
+    <header class="page-heading">
+      <div class="heading-icon" aria-hidden="true">
+        <mat-icon>edit</mat-icon>
+      </div>
+      <div>
+        <p class="eyebrow">Product management</p>
+        <h1>Edit product</h1>
+        <p class="heading-description">Update the product information in your catalog.</p>
+      </div>
+    </header>
+
+    @let loading = loading$ | async;
+    @let product = product$ | async;
+    @let error = error$ | async;
+
+    @if (loading) {
+      <div class="state-card" role="status">
+        <span class="loading-indicator" aria-hidden="true"></span>
+        <span>Loading product details...</span>
+      </div>
+    } @else if (product) {
+      <app-product-form [product]="product" />
+    } @else if (error) {
+      <div class="state-card error-state" role="alert">
+        <mat-icon aria-hidden="true">error_outline</mat-icon>
+        <div>
+          <h2>Unable to load product</h2>
+          <p>{{ error }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</main>

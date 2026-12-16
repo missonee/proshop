@@ -1,0 +1,29 @@
+<section class="hero-section" [attr.aria-label]="title() + ' ' + highlight()">
+  <div class="hero-copy">
+    <p class="hero-eyebrow"><span class="eyebrow-dot"></span>{{ eyebrow() }}</p>
+    <h1>{{ title() }}<br /><span>{{ highlight() }}</span></h1>
+    <p class="hero-description">{{ description() }}</p>
+    <a
+      mat-flat-button
+      [href]="actionHref()"
+      class="hero-action"
+      (click)="actionClick.emit($event)"
+    >
+      {{ actionLabel() }}
+      <mat-icon aria-hidden="true">{{ actionIcon() }}</mat-icon>
+    </a>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-orbit orbit-one"></div>
+    <div class="hero-orbit orbit-two"></div>
+    <div class="hero-product-card">
+      <span class="hero-card-icon"><mat-icon>{{ artIcon() }}</mat-icon></span>
+      <span class="hero-card-line line-long"></span>
+      <span class="hero-card-line line-short"></span>
+      <span class="hero-card-price"></span>
+    </div>
+    <span class="hero-sparkle sparkle-one"><mat-icon>auto_awesome</mat-icon></span>
+    <span class="hero-sparkle sparkle-two"><mat-icon>auto_awesome</mat-icon></span>
+  </div>
+</section>

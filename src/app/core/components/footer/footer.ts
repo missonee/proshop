@@ -1,0 +1,13 @@
+import { Component } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  imports: [MatIconModule, RouterLink],
+  selector: 'app-footer',
+  styleUrl: './footer.scss',
+  templateUrl: './footer.html',
+})
+export class Footer {
+  protected readonly currentYear = new Date().getFullYear();
+}

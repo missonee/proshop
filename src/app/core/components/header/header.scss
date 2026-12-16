@@ -1,0 +1,145 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: block;
+}
+
+.site-header {
+  border-bottom: 1px solid #e8edf3;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 4px 18px rgb(15 23 42 / 4%);
+  backdrop-filter: blur(12px);
+}
+
+.toolbar {
+  width: min(100%, 1280px);
+  height: 76px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 40px);
+  background: transparent;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #17212b;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.brand-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: #eaf3ff;
+  color: #1976d2;
+}
+
+.brand-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+
+  span {
+    color: #1976d2;
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  a[mat-button] {
+    border-radius: 9px;
+    color: #475569;
+    font-weight: 600;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+
+    &:hover,
+    &.active {
+      background: #f1f6fc;
+      color: #1565c0;
+    }
+  }
+}
+
+.sign-in-link {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 9px;
+  background: #1976d2;
+  font-weight: 650;
+
+  mat-icon {
+    margin-right: 5px;
+  }
+
+  &:hover {
+    background: #1565c0;
+  }
+}
+
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  mat-icon {
+    color: #1976d2;
+  }
+}
+
+@media (max-width: 480px) {
+  .toolbar {
+    height: 66px;
+    padding-inline: 14px;
+  }
+
+  .menu {
+    gap: 4px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-name {
+    font-size: 1.05rem;
+  }
+
+  .user-chip {
+    gap: 5px;
+    padding-inline: 9px;
+    font-size: 0.82rem;
+  }
+
+  .sign-in-link {
+    min-width: 0;
+    padding-inline: 10px;
+  }
+}
